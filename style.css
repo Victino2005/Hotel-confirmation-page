@@ -1,0 +1,572 @@
+* {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+--Neutral-900: hsl(33, 15%, 15%);
+--Neutral-800: hsl(33, 22%, 20%);
+--Neutral-700: hsl(32, 20%, 29%);
+--Neutral-600: hsl(33, 17%, 41%);
+--Neutral-400: hsl(36, 22%, 86%);
+--Neutral-200: hsl(30, 24%, 93%);
+--Neutral-100: hsl(35, 60%, 96%);
+--Neutral-50: hsl(40, 60%, 98%);
+--Neutral-0: hsl(0, 0%, 100%);
+--Sun-500: hsl(42, 83%, 58%);
+--Sun-300: hsl(44, 84%, 75%);
+--Sun-200: hsl(45, 100%, 74%);
+--Sun-50: hsl(41, 100%, 93%);
+--Terracott-700: hsl(15, 69%, 37%);
+--Terracotta-600: hsl(15, 74%, 41%);
+--Terracotta-500: hsl(18, 62%, 47%);
+--Terracotta-400: hsl(22, 72%, 56%);
+--Blue-500: hsl(230, 49%, 56%);
+--Rose-500: hsl(340, 48%, 52%);
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("./assets/fonts/fraunces/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/fonts/dm-sans/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/dm-mono/DMMono-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url(./assets/fonts/fraunces/Fraunces-Italic-VariableFont_SOFT\,WONK\,opsz\,wght.ttf) format("truetype");
+  font-weight: 500;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  min-height: 100dvh;
+  background: var(--Neutral-100);
+  display: flex;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--Neutral-100);
+  border-right: 1px solid var(--Neutral-600);
+  width: 230px;
+  padding: 1rem;
+}
+
+.logo {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--Neutral-600);
+  width: 100%;
+}
+
+.sidebar .bed {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.active {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notification {
+  background: var(--Terracott-700);
+  border-radius: 50%;
+  color: var(--Neutral-0);
+  height: 15px;
+  width: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.625rem, 1.2vw, 1rem);
+}
+
+.nav-list {
+ list-style: none;
+ margin-block-start: 13px;
+ display: flex;
+ flex-direction: column;
+
+}
+
+.nav-list a {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  color: var(--Neutral-700);
+  gap: 5px;
+}
+
+.nav-list a:hover {
+  background: var(--Neutral-0);
+  border-radius: 8px;
+  color: var(--Neutral-900);
+  cursor: pointer;
+}
+
+/* sidebar footer*/
+.sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.weather-card img{
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  position: absolute;
+  bottom: 60px;
+  left: 150px;
+}
+
+.weather-card {
+  background: var(--Sun-300);
+  border-radius: 12px;
+  padding: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  transition: all 0.4s ease;
+  white-space: nowrap;
+}
+
+
+.weather-card .header {
+  font-family: "DM Mono", serif;
+  text-transform: uppercase;
+}
+
+/* hotel-info */
+.hotel-info {
+  padding-block-start: 0.5rem;
+  border-top: 1.5px dotted var(--Neutral-600);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--Neutral-600);
+  font-family: "DM Mono", serif;
+  text-transform: uppercase;
+}
+
+/* main-content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+/* booking-header */
+.booking-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.booking-status {
+  font-family: "DM Mono", serif;
+  color: var(--Neutral-600);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.booking-header--content {
+  line-height: 1.5;
+}
+
+.booking-header--content span {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  color: var(--Terracotta-600);
+}
+
+.booking-header--actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* booking-header--actions */
+.booking-header--actions .btn {
+  border-radius: 1rem;
+  padding: 0.5rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.booking-header--actions .btn-primary {
+  background: var(--Neutral-900);
+  color: var(--Neutral-0);
+  border: 1.5px solid var(--Neutral-0);
+}
+
+.booking-header--actions .btn-secondary {
+  background: var(--Neutral-50);
+  color: var(--Neutral-900);
+  border: 1.5px solid var(--Neutral-600);
+}
+
+.booking-header--actions .btn:hover {
+  cursor: pointer;
+}
+
+.booking-header--actions .btn:active {
+  border-color: var(--Terracotta-600);
+}
+
+/* welcome-card */
+.welcome-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-card .card {
+  border-radius: 1rem;
+  width: 40%;
+  padding: 1rem;
+  height: 100%;
+}
+
+.hover-title {
+ display: flex;
+ gap: 0.5rem;
+ margin-inline: auto;
+ text-transform: uppercase;
+ color: var(--Neutral-600);
+ font-size: 10px;
+}
+
+/* sun-icon */
+.sun-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(.4);
+  opacity: 0;
+  transition: .45s ease;
+  z-index: 1;
+}
+
+.welcome-card:hover .sun-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%)
+  scale(1);
+}
+
+/* receipt-card */
+.receipt-card {
+  background: var(--Neutral-0);
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-4deg);
+  transition: .45s ease;
+  z-index: 2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.welcome-card:hover  .receipt-card{
+  transform: translateX(-70px)
+  rotate(-6deg);
+}
+
+.receipt-card .receipt-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-bottom: 1px dotted var(--Neutral-700);
+}
+
+.receipt-title {
+  font-family: "Fraunces";
+  font-weight: 600;
+}
+
+.receipt-id,
+.receipt-label,
+.date-label,
+.info-label,
+.copy-btn {
+  font-family: "DM Mono";
+  text-transform: uppercase;
+  color: var(--Neutral-600);
+}
+
+.receipt-header .receipt-id {
+  display: flex;
+  flex-direction: column;
+  text-align: end;
+}
+
+.stay-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-bottom: 1px dotted var(--Neutral-700);
+  padding-inline: 1rem;
+}
+
+.date-title,
+.tourist {
+  color: var(--Neutral-600);
+}
+
+.date-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.charges {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--Neutral-700);
+  line-height: 1.5;
+}
+
+.charge-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.5;
+}
+
+.payment-row {
+  text-align: end;
+}
+
+.total-row {
+  font-family: "DM Mono";
+  color: var(--Neutral-600);
+}
+
+/* host-card */
+.host-card {
+  transform: rotate(4deg);
+  transition: .45s ease;
+  z-index: 2;
+  position: relative;
+  background: linear-gradient(
+  230deg,
+  var(--Terracotta-400) 10%,
+  var(--Terracotta-500) 50%,
+  var(--Terracott-700)100%);
+  color: var(--Neutral-0);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 24px 40px rgba(125, 44, 18, 0.18), 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.host-card-title {
+  text-transform: uppercase;
+  padding-block-start: 1rem;
+  border-top: 2px dotted var(--Terracotta-400);
+  font-family: "DM Mono";
+}
+
+.host-card-summary p {
+  font-family: "DM Mono";
+  text-transform: uppercase;
+}
+
+.host-card-summary {
+  line-height: 1.5;
+  margin-top: auto;
+}
+
+.host-card-label {
+  font-family: "Fraunces";
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--Sun-500);
+}
+
+.host-card-label span {
+  color: unset;
+  font-size: 2rem;
+  color: var(--Neutral-0);
+}
+
+.host-card img {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.welcome-card:hover .host-card {
+  transform: translateX(70px) 
+  rotate(6deg);
+}
+
+/* guest-info-row */
+.guest-info-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px, 1fr));
+  gap: 1rem;
+  margin-block-start: 3rem;
+}
+
+.info-card {
+  background-color: var(--Neutral-0);
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1.5px solid var(--Neutral-400);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "DM Mono";
+  text-transform: uppercase;
+}
+
+.arrival-card img {
+  background: var(--Terracott-700);
+}
+
+.arrival-card .card-header {
+  color: var(--Terracott-700);
+}
+
+.wifi-card img {
+  background: var(--Blue-500);
+}
+
+.wifi-card .card-header {
+  color: var(--Blue-500);
+}
+
+.breakfast-card .card-header {
+  color: var(--Rose-500);
+}
+
+.card-title img {
+  color: var(--Neutral-0);
+  border-radius: 5px;
+}
+
+.breakfast-card img{
+  background: var(--Rose-500);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+ .guest-info-row h4{
+  font-family: "Fraunces";
+  font-weight: 600;
+}
+
+.card-description {
+  color: var(--Neutral-600);
+}
+
+.info-hint {
+  color: var(--Neutral-700);
+}
+
+.network-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+  border-radius: 5px;
+  background: var(--Neutral-200);
+}
+
+.password-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  align-items: center;
+}
+
+.copy-btn {
+  border-radius: 8px;
+  padding: 2px 5px;
+  border: 1.5px solid var(--Neutral-400);
+  background: var(--Neutral-300);
+}
+
+/* footer */
+.attribution {
+  margin-inline: auto;
+}
+
+.attribution a {
+  text-decoration: none;
+  color: var(--Terracotta-500);
+}
+
+
+@media (max-width: 1024px) {
+  .sidebar {
+    display: none;
+  }
+
+  .welcome-card {
+  flex-direction: column;
+}
+
+.welcome-card .card {
+  width: min(100%, 500px);
+}
+
+.hover-title {
+  visibility: hidden;
+}
+}
+
+@media (min-width: 1025px)  {
+  .welcome-card {
+  flex-direction: row;
+  justify-content: center;
+}
+}
